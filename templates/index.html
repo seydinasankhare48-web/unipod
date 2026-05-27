@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code d'Émargement</title>
+    
+    <!-- Importation de la bibliothèque pour générer le QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b7bea; /* Fond sombre pour faire ressortir le QR Code blanc */
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; /* Prend toute la hauteur de l'écran */
+            text-align: center;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1.5em;
+            color: #bdc3c7;
+            margin-bottom: 40px;
+        }
+        /* Conteneur du QR Code avec fond blanc */
+        #qrcode-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <img src="https://unipodlr.org/wp-content/uploads/2024/12/Unipod-Logo-SVG1-01.png" alt="image" width="600">
+
+    <h1>BIENVENUE A UNIPOD</h1>
+    <p>Scannez ce QR Code avec votre smartphone pour signaler votre présence</p>
+    
+    <!-- C'est ici que le QR code va apparaître -->
+    <div id="qrcode-container"></div>
+
+    <script>
+        // ---------------------------------------------------------
+        // À MODIFIER : Mettez ici le lien de votre formulaire
+        // (Google Form, Typeform, ou le lien de votre propre serveur)
+        // ---------------------------------------------------------
+        const LIEN_EMARGEMENT = "https://docs.google.com/forms/d/e/1FAIpQLSeP_Ao1cjo1QtwnDcwmAdoVGbRpG33ByBD_R_UIgMOddB09oA/viewform?usp=publish-editor"
+        // Génération du QR Code
+        const qrcode = new QRCode(document.getElementById("qrcode-container"), {
+            text: LIEN_EMARGEMENT,
+            width: 350,  // Largeur du QR Code (en pixels)
+            height: 350, // Hauteur du QR Code
+            colorDark : "#000000", // Couleur des pixels (noir)
+            colorLight : "#ffffff", // Couleur du fond (blanc)
+            correctLevel : QRCode.CorrectLevel.H // Niveau de correction d'erreur élevé
+        });
+    </script>
+
+</body>
+</html>
